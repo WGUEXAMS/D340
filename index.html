@@ -265,32 +265,34 @@ table.ck td.cb{text-align:center;white-space:nowrap;}
 
 
 /* ---------- DDoS PBQ diagram (matches the original exam layout) ---------- */
-.ddos-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start;}
-@media(max-width:860px){.ddos-layout{grid-template-columns:minmax(0,1fr);}}
-.org{background:linear-gradient(180deg,#5cc9f6,#46bdf0);border:3px solid #bfe8fb;border-radius:22px;padding:14px 14px 12px;}
-.orgdoms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;}
-@media(max-width:520px){.orgdoms{grid-template-columns:minmax(0,1fr);}}
-.dom{border:3px solid rgba(255,255,255,.85);background:rgba(255,255,255,.14);border-radius:18px;padding:10px 8px 12px;min-width:0;}
-.dom h4{margin:0 0 10px;text-align:center;font-size:.76rem;font-family:'Space Grotesk',sans-serif;color:#0b4a8f;line-height:1.35;}
-.dom h4 span{font-weight:600;display:block;font-size:.74rem;}
-.dhost{display:flex;align-items:center;gap:8px;width:100%;background:#3db4ec;border:3px solid #fff;border-radius:999px;padding:7px 10px;margin-bottom:10px;cursor:pointer;color:#fff;text-align:center;font-family:'Inter',sans-serif;transition:all .15s ease;box-shadow:0 2px 6px rgba(11,74,143,.25);}
-.dhost:last-child{margin-bottom:0;}
-.dhost:hover{background:#2aa7e4;}
-.dhost.active{box-shadow:0 0 0 4px #ffd04a;}
-.dhost svg{flex:none;}
-.dhost .dtx{flex:1;min-width:0;}
-.dhost .dn{font-weight:700;font-size:.76rem;line-height:1.25;display:block;}
-.dhost .di{font:600 .72rem 'IBM Plex Mono',monospace;display:block;}
-.orglabel{margin:12px 0 0 6px;font:700 .85rem 'Space Grotesk',sans-serif;color:#0b4a8f;}
-.inetrow{display:flex;align-items:flex-start;justify-content:center;gap:4px;margin-bottom:18px;}
-.dlink{color:#46bdf0;font-size:1.8rem;font-weight:700;align-self:center;line-height:1;}
-.dcircle{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.8rem;font-weight:700;color:#1d78d6;font-family:'Space Grotesk',sans-serif;}
-.dcircle .ring{width:96px;height:96px;border-radius:50%;border:6px solid #bfe8fb;background:#fff;box-shadow:0 0 0 3px #46bdf0;display:flex;align-items:center;justify-content:center;color:#1d9bf0;}
-.dcircle .ip{font:600 .78rem 'IBM Plex Mono',monospace;color:#1d78d6;}
-.ddos-q{display:flex;flex-direction:column;gap:16px;}
-.qrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px;align-items:start;}
-.qrow .cell-select{font-size:.74rem;}
-.qrow label{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.85rem;color:#1d78d6;padding-top:7px;}
+.ddos-stage{position:relative;max-width:1180px;margin:0 auto;background:linear-gradient(180deg,#fff 20%,#eceef1);border:3px solid #7fcdf0;border-radius:22px;overflow:hidden;}
+.ddos-stage svg{display:block;width:100%;height:auto;}
+.ddos-stage .dd-org,.ddos-stage .dd-stack,.ddos-stage .dd-net{display:none;}
+.dnode{cursor:pointer;outline:none;}
+.dnode .dshape{fill:#6ac4ed;stroke:#fff;stroke-width:6;filter:drop-shadow(0 5px 6px rgba(20,90,130,.35));transition:fill .15s;}
+@media(hover:hover){.dnode:hover .dshape{fill:#38aee4;}}
+.dnode:focus-visible .dshape{fill:#38aee4;}
+.dnode.active .dshape{fill:#1f98d4;stroke:#ffd04a;stroke-width:10;}
+.dnode text{text-shadow:0 1px 3px rgba(6,60,95,.75);}
+.ddos-q{position:absolute;left:49.5%;right:1.8%;top:48.5%;display:flex;flex-direction:column;}
+.qrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.75fr);gap:12px;align-items:start;min-height:78px;}
+.qrow .cell-select{font-size:.8rem;background:#fff;border-color:#2f7fc4;}
+.qrow .cell-select.correct{background:var(--badge-good-bg);border-color:var(--green);}
+.qrow .cell-select.wrong{background:var(--badge-bad-bg);border-color:var(--red);}
+.qrow label{font-family:Verdana,'DejaVu Sans',sans-serif;font-weight:700;font-size:.82rem;color:#1a6fc0;line-height:1.35;}
+@media(max-width:1000px){
+  .ddos-stage .dd-wide{display:none;}
+  .ddos-stage .dd-org,.ddos-stage .dd-net{display:block;max-width:560px;margin:0 auto;}
+  .ddos-q{position:static;padding:14px 14px 4px;max-width:640px;margin:0 auto;}
+  .qrow{grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:10px;min-height:0;}
+}
+@media(max-width:560px){
+  .ddos-stage .dd-org{display:none;}
+  .ddos-stage .dd-stack{display:block;max-width:400px;margin:0 auto;}
+}
+.dhint{font-size:.78rem;color:#0b4a8f;margin:10px 0 0;font-weight:600;text-align:center;}
+
+
 .ddos-term{margin-top:14px;border-radius:6px;overflow:hidden;border:1px solid var(--border-soft);}
 .ddos-term .nh2{background:#0d6efd;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem;}
 .ddos-term .nh2 button{background:transparent;color:#fff;border:2px solid #fff;border-radius:4px;padding:0 8px;line-height:1.4;cursor:pointer;}
@@ -301,7 +303,7 @@ table.ck td.cb{text-align:center;white-space:nowrap;}
 
 
 /* ---------- floating, draggable host windows ---------- */
-.ddos-win{position:fixed;width:min(500px,calc(100vw - 24px));background:#050a0f;border:2px solid #0d6efd;border-radius:10px;box-shadow:0 18px 50px rgba(10,20,40,.45);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 190px);}
+.ddos-win{position:fixed;width:max-content;min-width:min(500px,calc(100vw - 24px));max-width:min(900px,calc(100vw - 24px));background:#050a0f;border:2px solid #0d6efd;border-radius:10px;box-shadow:0 18px 50px rgba(10,20,40,.45);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 190px);}
 .ddos-win .wbar{background:#0d6efd;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font:700 .95rem 'Space Grotesk',sans-serif;cursor:grab;user-select:none;touch-action:none;}
 .ddos-win.dragging .wbar{cursor:grabbing;}
 .ddos-win .wbar button{background:transparent;color:#fff;border:2px solid #fff;border-radius:4px;padding:0 8px;line-height:1.4;cursor:pointer;}
@@ -309,7 +311,6 @@ table.ck td.cb{text-align:center;white-space:nowrap;}
 .ddos-win .ttabs button{border:1px solid #b9c8de;border-bottom:0;background:#eef1f4;color:var(--text-dim);padding:6px 14px;border-radius:5px 5px 0 0;font:600 .78rem 'Inter',sans-serif;cursor:pointer;}
 .ddos-win .ttabs button.on{background:#050a0f;color:#fff;border-color:#050a0f;}
 .ddos-win pre{margin:0;background:#050a0f;color:#e6edf3;padding:14px 16px;font:12.5px/1.75 'IBM Plex Mono',monospace;overflow:auto;white-space:pre;}
-.dhint{font-size:.74rem;color:#0b4a8f;margin:8px 0 0 6px;font-weight:600;}
 
 /* ---------- Q9: Vulnerability remediation timeframes ---------- */
 .vrt-panel{display:none;padding:18px;overflow-x:auto;}
@@ -763,13 +764,13 @@ function buildAnalysis(html) {
 }
 
 
-const HOST_OPTS = ["10.12.1.21","10.12.1.22","10.12.9.10","10.12.9.20","10.12.9.30","10.12.9.40"];
-const EXE_OPTS  = ["sqlservr.exe","svchost.exe","winupd.exe","dns.exe","smbd.exe"];
+const HOST_OPTS = ["172.16.25.50","192.168.10.5","172.16.50.10","192.168.10.6","172.16.25.60","172.16.25.20"];
+const EXE_OPTS  = ["mysql.exe","sftp.exe","weblogic.exe","dns.exe","mozilla.exe"];
 const REM_OPTS  = [
-  "Isolate HR-PC, reimage it, and reset the user's credentials.",
-  "Block outbound 443 from the entire server domain.",
-  "Add 198.51.100.77 to the proxy allow-list.",
-  "Disable the proxy server to speed up browsing."
+  "Reimage the host workstation 2.",
+  "Disable web browsing from the server domain.",
+  "Bypass the proxy server for all HTTP requests.",
+  "Block all HTTP requests to the target IP address."
 ];
 
 /* netstat rows: [proto, local, foreign, state, pid, exe] */
@@ -784,81 +785,87 @@ let questions = [
   {
     type: "ddos",
     kind: "Performance-based question",
-    title: "Tracing beaconing to a suspected C2 server",
-    targetLabel: "Suspected C2",
-    targetIp: "198.51.100.77",
+    title: "Investigating a DDoS against 52.13.86.101",
     scenario: [
-      "A threat-intel feed flags the external IP 198.51.100.77 as a command-and-control (C2) server. One internal host appears to be beaconing to it. The proxy server at 10.12.9.20 is supposed to handle all web requests from internal hosts, and every host's browser is configured to use it.",
+      "An organization receives an indication that one of its hosts is part of a DDoS attack against a victim. The proxy server is supposed to handle all web page requests from all internal hosts.",
       "<strong>INSTRUCTIONS</strong>",
-      "Click each workstation and server to review its connections and, for the proxy, its request log.",
-      "Identify the compromised host and the process responsible, and choose the best remediation.",
+      "Click on each workstation and server to review outputs and a log file.",
+      "Identify the compromised host and executable, and determine an appropriate remediation for the issue.",
       "If at any time you would like to bring back the initial state of the simulation, please click the <strong>Reset All</strong> button."
     ],
     hosts: {
-      ws1: { title: "Finance-PC", name: "Finance-PC", ip: "10.12.1.21", icon: "pc",
-        netstat: LISTEN("1120","1480","2010").concat([
-          ["TCP","10.12.1.21:50122","10.12.9.20:8080","ESTABLISHED","3301","chrome.exe"],
-          ["TCP","10.12.1.21:50130","10.12.9.30:445","ESTABLISHED","4102","explorer.exe"],
-          ["UDP","10.12.1.21:53","10.12.9.10:53","ESTABLISHED","3110","svchost.exe"]
+      ws1: { title: "Workstation 1", name: "Workstation 1", ip: "192.168.10.5", icon: "pc",
+        netstat: LISTEN("1033","1400","1989").concat([
+          ["TCP","127.0.0.1:1960","172.16.25.50:22","ESTABLISHED","2230","sftp.exe"],
+          ["TCP","127.0.0.1:8447","172.16.50.10:https","ESTABLISHED","2480","mozilla.exe"],
+          ["UDP","127.0.0.1:9211","172.16.25.50:53","ESTABLISHED","3100",""],
+          ["TCP","127.0.0.1:55357","32.111.16.37:22","TIME_WAIT","4800","sftp.exe"]
         ]) },
-      ws2: { title: "HR-PC", name: "HR-PC", ip: "10.12.1.22", icon: "pc",
-        netstat: LISTEN("1120","1480","2010").concat([
-          ["TCP","10.12.1.22:50144","10.12.9.20:8080","ESTABLISHED","3307","chrome.exe"],
-          ["TCP","10.12.1.22:51002","198.51.100.77:443","ESTABLISHED","6644","winupd.exe"],
-          ["TCP","10.12.1.22:51014","198.51.100.77:443","TIME_WAIT","6644","winupd.exe"],
-          ["TCP","10.12.1.22:51027","198.51.100.77:443","ESTABLISHED","6644","winupd.exe"],
-          ["UDP","10.12.1.22:53","10.12.9.10:53","ESTABLISHED","3114","svchost.exe"]
+      ws2: { title: "Workstation 2", name: "Workstation 2", ip: "192.168.10.6", icon: "pc",
+        netstat: LISTEN("1235","1466","1566").concat([
+          ["TCP","127.0.0.1:1960","172.16.25.20:3306","ESTABLISHED","2001","mysql.exe"],
+          ["TCP","127.0.0.1:8447","52.13.86.101:https","ESTABLISHED","2277","mozilla.exe"],
+          ["UDP","127.0.0.1:9211","172.16.25.50:53","ESTABLISHED","3245",""]
         ]) },
-      dns: { title: "DNS server", name: "DNS server", ip: "10.12.9.10", icon: "srv",
-        netstat: LISTEN("1120","1480","2010").concat([
-          ["UDP","10.12.9.10:53","10.12.1.0","ESTABLISHED","2201","dns.exe"],
-          ["TCP","10.12.9.10:49500","10.12.9.40:1433","ESTABLISHED","2244","sqlservr.exe"]
+      dns: { title: "DNS server", name: "DNS server", ip: "172.16.25.50", icon: "srv",
+        netstat: LISTEN("1200","1480","2122").concat([
+          ["TCP","127.0.0.1","172.16.25.20:3306","ESTABLISHED","2480","mysql.exe"],
+          ["UDP","127.0.0.1:53","192.168.10.5","ESTABLISHED","2722","dns.exe"]
         ]) },
-      proxy: { title: "Proxy server", name: "Proxy server", ip: "10.12.9.20", icon: "shield",
-        netstat: LISTEN("1120","1480","2010").concat([
-          ["TCP","10.12.9.20:8080","10.12.1.21:50122","ESTABLISHED","2601",""],
-          ["TCP","10.12.9.20:8080","10.12.1.22:50144","ESTABLISHED","2604",""],
-          ["TCP","10.12.9.20:44301","104.18.2.10:443","ESTABLISHED","2601",""],
-          ["TCP","10.12.9.20:44318","142.250.72.14:443","ESTABLISHED","2604",""]
+      proxy: { title: "Proxy server", name: "Proxy server", ip: "172.16.50.10", icon: "shield",
+        netstat: LISTEN("1200","1480","2122").concat([
+          ["TCP","127.0.0.1:8100","43.104.133.18:https","ESTABLISHED","2699",""],
+          ["TCP","127.0.0.1:8100","16.14.111.8:https","ESTABLISHED","2722",""],
+          ["TCP","127.0.0.1:8100","203.4.3.7:https","ESTABLISHED","2782",""],
+          ["TCP","127.0.0.1:8100","43.104.133.19:https","ESTABLISHED","2900",""],
+          ["UDP","127.0.0.1:9211","172.16.25.50:53","ESTABLISHED","9145",""]
         ]),
         logs: [
-          ["10.12.1.21","142.250.72.14","https","\"GET https://www.google.com\""],
-          ["10.12.1.21","104.18.2.10","https","\"GET https://news.example.com/latest\""],
-          ["10.12.1.22","142.250.72.14","https","\"GET https://www.google.com/search?q=payroll+forms\""],
-          ["10.12.1.21","13.107.42.14","https","\"GET https://portal.example.com/login\""],
-          ["10.12.1.22","104.18.2.10","https","\"GET https://news.example.com/sports\""],
-          ["10.12.1.21","142.250.72.14","https","\"GET https://www.google.com/maps\""]
+          ["192.168.10.5","8.8.8.8","https","\"GET https://google.com\""],
+          ["192.168.10.5","8.8.8.8","https","\"GET https://google.com/search?q=current+stoc+price\""],
+          ["192.168.10.5","8.8.8.8","https","\"GET https://google.com/search?q=current+stock+price\""],
+          ["172.16.25.20","43.104.133.18","https","\"GET https://sourceforge/search?'default sql login'\""],
+          ["192.168.10.5","8.8.8.8","https","\"GET https://google.com/search?q=last+stock+price\""],
+          ["172.16.25.20","16.14.111.8","https","\"POST https://oracle.com/patch=%version%\""],
+          ["192.168.10.5","52.13.86.101","https","\"GET https://bank.com/mylogin\""],
+          ["192.168.10.5","203.4.3.7","https","\"GET https://newssource.com/latest.html\""],
+          ["172.16.25.20","43.104.133.19","https","\"GET https://sourceforge/search?'default sql login command syntax'\""],
+          ["192.168.10.5","52.13.86.101","https","\"GET https://bank.com/mylogin\""]
         ] },
-      app: { title: "File server", name: "File server", ip: "10.12.9.30", icon: "srv",
-        netstat: LISTEN("1120","1480","2010").concat([
-          ["TCP","10.12.9.30:445","10.12.1.21:50130","ESTABLISHED","5500","smbd.exe"],
-          ["UDP","10.12.9.30:53","10.12.9.10:53","ESTABLISHED","5540","svchost.exe"]
+      app: { title: "Application server", name: "Application server", ip: "172.16.25.60", icon: "srv",
+        netstat: LISTEN("1322","1577","2189").concat([
+          ["TCP","127.0.0.1","172.16.25.20:3306","ESTABLISHED","2440","mysql.exe"],
+          ["TCP","127.0.0.1:7001","192.168.10.5","ESTABLISHED","6200","weblogic.exe"],
+          ["TCP","127.0.0.1:7002","192.168.10.6","ESTABLISHED","6234","weblogic.exe"],
+          ["UDP","127.0.0.1","172.16.25.50:53","ESTABLISHED","6844",""]
         ]) },
-      db: { title: "Database server", name: "Database server", ip: "10.12.9.40", icon: "db",
-        netstat: LISTEN("1120","1480","2010").concat([
-          ["TCP","10.12.9.40:1433","10.12.9.10:49500","ESTABLISHED","2990","sqlservr.exe"],
-          ["UDP","10.12.9.40:53","10.12.9.10:53","ESTABLISHED","2994","svchost.exe"]
+      db: { title: "Database server", name: "Database server", ip: "172.16.25.20", icon: "db",
+        netstat: LISTEN("1200","1480","2122").concat([
+          ["TCP","172.16.25.20:3306","192.168.10.6","ESTABLISHED","2480",""],
+          ["TCP","127.0.0.1:8100","172.16.50.10:https","ESTABLISHED","2722","mozilla.exe"],
+          ["UDP","127.0.0.1:9211","172.16.25.50:53","ESTABLISHED","9145",""]
         ]) }
     },
-    answer: { host: "10.12.1.22", exe: "winupd.exe", rem: "Isolate HR-PC, reimage it, and reset the user's credentials." },
+    answer: { host: "192.168.10.6", exe: "mozilla.exe", rem: "Reimage the host workstation 2." },
     explain: `
       <h3>Finding the compromised host</h3>
       <ul>
-        <li>The C2 server is <strong>198.51.100.77</strong>. The question is which internal host is connecting to it, and how. Because the proxy at 10.12.9.20 is supposed to carry <em>all</em> web traffic, any host reaching the internet directly is suspect.</li>
-        <li><strong>HR-PC (10.12.1.22)</strong> has several HTTPS connections <em>straight to 198.51.100.77</em> (one still ESTABLISHED, one in TIME_WAIT, then a fresh ESTABLISHED). That repeated connect / drop / reconnect pattern to one external IP is classic C2 <strong>beaconing</strong>, and none of it appears in the proxy log.</li>
-        <li><strong>Finance-PC (10.12.1.21)</strong> only reaches the internet through the proxy (port 8080), and its activity shows up in the proxy log as ordinary browsing. It never touches the C2 address.</li>
-        <li>The <strong>DNS</strong>, <strong>proxy</strong>, <strong>file</strong> and <strong>database</strong> servers show only their own expected services and internal connections.</li>
+        <li>The DDoS target is <strong>52.13.86.101</strong>, so the question is which host is talking to it, and how. The proxy is supposed to handle all web requests from internal hosts, so any host reaching the web without going through it is suspect.</li>
+        <li><strong>Workstation 2 (192.168.10.6)</strong> has <code>mozilla.exe</code> (PID 2277) with an established HTTPS connection <em>straight to 52.13.86.101</em>. Every other host that browses the web (Workstation 1, the database server) sends its traffic to the proxy at 172.16.50.10 instead. Workstation 2 is going around the proxy, and none of its traffic appears in the proxy logs.</li>
+        <li><strong>Workstation 1 (192.168.10.5)</strong> does reach 52.13.86.101 (bank.com/mylogin), but through the proxy and as ordinary, logged browsing alongside Google searches and a news site. That is normal user activity, not an attack process.</li>
+        <li>The <strong>database server (172.16.25.20)</strong> browsing sourceforge and oracle.com for SQL login syntax and patches is poor practice, but it never contacts the target.</li>
+        <li>The <strong>DNS</strong>, <strong>proxy</strong> and <strong>application</strong> servers only show their own services (<code>dns.exe</code>, <code>weblogic.exe</code>, <code>mysql.exe</code>) and no connection to the target.</li>
       </ul>
-      <h3>Finding the process</h3>
+      <h3>Finding the executable</h3>
       <ul>
-        <li>On HR-PC, every connection to the C2 is owned by <code>winupd.exe</code> (PID 6644). The name imitates a Windows update process, but the real updater runs as part of <code>svchost.exe</code> and talks to Microsoft ranges through the proxy, not directly to a flagged IP. <code>chrome.exe</code> on the same host behaves normally (it goes through the proxy).</li>
+        <li><code>mozilla.exe</code> is the process holding the connection to the DDoS target on Workstation 2. The <code>mysql.exe</code> process on the same host talks to the internal database (172.16.25.20:3306), which is expected. <code>sftp.exe</code> belongs to Workstation 1, and <code>weblogic.exe</code> and <code>dns.exe</code> belong to the servers.</li>
       </ul>
       <h3>Remediation</h3>
       <ul>
-        <li><strong>Isolate HR-PC, reimage it, and reset the user's credentials</strong> removes the malware and returns the machine to a known-good state; resetting credentials covers anything the malware may have captured.</li>
-        <li><em>Block outbound 443 from the server domain</em> targets the wrong network segment (the infected host is a workstation) and would break legitimate server traffic.</li>
-        <li><em>Add 198.51.100.77 to the proxy allow-list</em> does the opposite of what you want: it would permit traffic to the C2.</li>
-        <li><em>Disable the proxy</em> removes the one control that gives visibility and would hide future beaconing entirely.</li>
+        <li><strong>Reimage the host workstation 2</strong> removes whatever is driving the browser process and returns the machine to a known-good state.</li>
+        <li><em>Disable web browsing from the server domain</em> does not apply, because the compromised host is in the workstation domain.</li>
+        <li><em>Bypass the proxy for all HTTP requests</em> would remove the one control that gives visibility and filtering, and it is the opposite of the fix.</li>
+        <li><em>Block all HTTP requests to the target IP</em> would also break Workstation 1's legitimate access to that site and leave the infected host in place.</li>
       </ul>`
   }
 ,
@@ -1644,37 +1651,57 @@ function fmtLogs(rows) {
   return out;
 }
 
+/* DDoS diagram (SVG, drawn to match the exam graphic) */
+const DDOS_HOSTS = [["ws1",312],["ws2",515],["dns",312],["proxy",515],["app",720],["db",920]];
+function ddosArt(key, cy) {
+  const x = (key === "ws1" || key === "ws2") ? 168 : 680;
+  const w = (t) => `<g fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">${t}</g>`;
+  if (key === "ws1" || key === "ws2") return w(`<rect x="${x - 50}" y="${cy - 38}" width="100" height="62" rx="5"/><path d="M${x - 58} ${cy + 34}h116"/>`);
+  const tower = `<rect x="${x - 27}" y="${cy - 58}" width="54" height="116" rx="8"/><path d="M${x - 12} ${cy - 40}h24M${x - 12} ${cy - 23}h24M${x - 12} ${cy - 6}h24"/>`;
+  if (key === "dns") return w(tower) + `<circle cx="${x}" cy="${cy + 30}" r="19" fill="#fff"/><text x="${x}" y="${cy + 35}" text-anchor="middle" font-size="15" font-weight="700" fill="#3a9fd8">DNS</text>`;
+  if (key === "proxy") return w(tower) + `<path d="M${x - 19} ${cy + 12}h38v20q-4 17-19 24q-15-7-19-24z" fill="#fff"/><path d="M${x - 9} ${cy + 30}l7 8l13-15" fill="none" stroke="#3a9fd8" stroke-width="6"/>`;
+  if (key === "app") return w(tower + `<circle cx="${x}" cy="${cy + 32}" r="11"/>`);
+  return w(tower + `<circle cx="${x - 5}" cy="${cy + 32}" r="11"/>`) + `<g fill="#fff" stroke="#6ac4ed" stroke-width="3"><path d="M${x + 12} ${cy + 26}v42c0 14 46 14 46 0v-42"/><ellipse cx="${x + 35}" cy="${cy + 26}" rx="23" ry="9"/><path d="M${x + 12} ${cy + 41}c0 13 46 13 46 0M${x + 12} ${cy + 55}c0 13 46 13 46 0" fill="none"/></g>`;
+}
+function ddosOrg(q, stack) {
+  const move = stack ? ' transform="translate(-510 520)"' : "";
+  let s = `<rect x="${stack ? 40 : 88}" y="65" width="${stack ? 490 : 898}" height="${stack ? 1580 : 990}" rx="62" fill="#6ac6ee"/>
+    <g fill="#fff" fill-opacity=".34" stroke="#fff" stroke-width="5" style="filter:drop-shadow(0 4px 7px rgba(20,60,90,.28))"><rect x="62" y="133" width="446" height="492" rx="52"/><rect x="572" y="133" width="446" height="914" rx="52"${move}/></g>
+    <g text-anchor="middle" font-weight="700" font-size="29" fill="#14668f"><text x="283" y="173">Workstation domain</text><text x="283" y="209">192.168.10.x/24</text><g${move}><text x="793" y="173">Server domain</text><text x="793" y="209">172.16.25.x/24</text></g></g>
+    <text x="190" y="${stack ? 1614 : 996}" font-size="32" font-weight="700" fill="#14668f">Organization</text>`;
+  DDOS_HOSTS.forEach(([key, cy]) => {
+    const h = q.hosts[key], left = (key === "ws1" || key === "ws2"), cx = left ? 168 : 680;
+    const x2 = left ? 470 : 982, tx = left ? 350 : 866;
+    const shape = `M${cx + 66} ${cy - 40}H${x2 - 20}q20 0 20 20v40q0 20-20 20H${cx + 66}A80 80 0 1 1 ${cx + 66} ${cy - 40}Z`;
+    s += `<g${left ? "" : move}><g class="dnode" data-host="${key}" tabindex="0" role="button" aria-label="${h.name} ${h.ip}"><path class="dshape" d="${shape}"/>${ddosArt(key, cy)}
+      <g text-anchor="middle" fill="#fff" font-size="23"><text x="${tx}" y="${cy - 6}">${h.name}</text><text x="${tx}" y="${cy + 26}">${h.ip}</text></g></g></g>`;
+  });
+  return s;
+}
+function ddosNet(q) {
+  return `<g fill="#fff" stroke="#6ac4e8" stroke-width="18"><circle cx="1298" cy="208" r="144"/><circle cx="1848" cy="208" r="144"/></g>
+    <path d="M1232 255a50 50 0 0 1-4-99a74 74 0 0 1 138-14a58 58 0 0 1 8 113z" fill="#3d93d4"/>
+    <path d="M1451 208H1680" stroke="#6ac4e8" stroke-width="7" fill="none"/><path d="M1695 208l-30-17v34z" fill="#6ac4e8"/>
+    <g fill="none" stroke="#3d93d4" stroke-width="11" stroke-linecap="round"><rect x="1806" y="122" width="84" height="172" rx="12"/><path d="M1828 146h40M1828 166h40M1828 186h40"/><circle cx="1846" cy="244" r="29"/><circle cx="1846" cy="244" r="11"/><path d="M1848 242l36-34M1872 206h14v14" stroke-width="7"/></g>
+    <g text-anchor="middle" font-weight="700" font-size="32" fill="#14668f"><text x="1298" y="419">Internet</text><text x="1848" y="419">DDoS target</text><text x="1848" y="463">52.13.86.101</text></g>`;
+}
+const DDOS_LINK = '<path d="M982 478L1180 298" stroke="#6ac4e8" stroke-width="7" fill="none"/><path d="M1196 284l-34 8l23 25z" fill="#6ac4e8"/>';
+
 function bodyDdos(q, st, stage) {
   const sec = el("div", "section");
   sectionHead(sec, q.title, "Click each workstation and server to review outputs and a log file, then answer using the drop-down menus.");
 
-  const layout = el("div", "ddos-layout");
   const btns = {};
-  function hostBtn(key) {
-    const h = q.hosts[key];
-    const b = el("button", "dhost"); b.type = "button";
-    const ico = el("span"); ico.innerHTML = DDOS_ICONS[h.icon];
-    const txt = el("span", "dtx"); txt.append(el("span", "dn", h.name), el("span", "di", h.ip));
-    b.append(ico, txt);
-    b.addEventListener("click", () => toggleWin(key));
-    btns[key] = b;
-    return b;
-  }
-  const org = el("div", "org");
-  const doms = el("div", "orgdoms");
-  const d1 = el("div", "dom"); const h1 = el("h4", null, "Workstation domain"); h1.appendChild(el("span", null, "10.12.1.x/24")); d1.appendChild(h1);
-  d1.append(hostBtn("ws1"), hostBtn("ws2"));
-  const d2 = el("div", "dom"); const h2 = el("h4", null, "Server domain"); h2.appendChild(el("span", null, "10.12.9.x/24")); d2.appendChild(h2);
-  d2.append(hostBtn("dns"), hostBtn("proxy"), hostBtn("app"), hostBtn("db"));
-  doms.append(d1, d2);
-  org.append(doms, el("div", "orglabel", "Organization"), el("div", "dhint", "Click a host to open its output in a window you can drag around."));
-
-  const right = el("div");
-  const inetrow = el("div", "inetrow");
-  const inet = el("div", "dcircle"); const r1 = el("div", "ring"); r1.innerHTML = CLOUD_SVG; inet.append(r1, el("span", null, "Internet"));
-  const tgt = el("div", "dcircle"); const r2 = el("div", "ring"); r2.innerHTML = TARGET_SVG; tgt.append(r2, el("span", null, q.targetLabel || "DDoS target"), el("span", "ip", q.targetIp || "52.13.86.101"));
-  inetrow.append(el("span", "dlink", "↗"), inet, el("span", "dlink", "→"), tgt);
-  right.appendChild(inetrow);
+  const stageBox = el("div", "ddos-stage");
+  const svg = (cls, box, inner) => `<svg class="${cls}" viewBox="${box}" xmlns="http://www.w3.org/2000/svg" font-family="Verdana, 'DejaVu Sans', sans-serif">${inner}</svg>`;
+  stageBox.innerHTML = svg("dd-wide", "40 40 2040 1030", ddosOrg(q) + DDOS_LINK + ddosNet(q))
+    + svg("dd-org", "48 55 984 1010", ddosOrg(q)) + svg("dd-stack", "22 48 526 1615", ddosOrg(q, true)) + svg("dd-net", "1134 44 878 434", ddosNet(q));
+  stageBox.querySelectorAll(".dnode").forEach(node => {
+    const key = node.dataset.host;
+    (btns[key] = btns[key] || []).push(node);
+    node.addEventListener("click", () => toggleWin(key));
+    node.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleWin(key); } });
+  });
 
   const qrow = el("div", "ddos-q");
   const selects = {};
@@ -1687,9 +1714,9 @@ function bodyDdos(q, st, stage) {
       const fb = el("div", "row-fb"); cell.appendChild(fb); selects[key].fb = fb;
       row.appendChild(cell); qrow.appendChild(row);
     });
-  right.appendChild(qrow);
-  layout.append(org, right);
-  sec.appendChild(layout);
+  stageBox.appendChild(qrow);
+  sec.appendChild(stageBox);
+  sec.appendChild(el("div", "dhint", "Click a host to open its output in a window you can drag around."));
 
   const { row: actionsRow, pill } = buildActions(doSubmit, doShow, doReset);
   sec.appendChild(actionsRow);
@@ -1698,7 +1725,7 @@ function bodyDdos(q, st, stage) {
   stage.appendChild(sec);
 
   const winEls = {};
-  function syncNodes() { Object.keys(btns).forEach(k => btns[k].classList.toggle("active", !!st.wins[k])); }
+  function syncNodes() { Object.keys(btns).forEach(k => btns[k].forEach(n => n.classList.toggle("active", !!st.wins[k]))); }
 
   function clampPos(w, x, y) {
     const maxX = Math.max(0, window.innerWidth - Math.min(w.offsetWidth, window.innerWidth) );
@@ -1718,7 +1745,11 @@ function bodyDdos(q, st, stage) {
       const tabs = el("div", "ttabs");
       [["netstat", "Netstat output"], ["logs", "Proxy logs"]].forEach(([id, lab]) => {
         const b = el("button", st_w.tab === id ? "on" : "", lab); b.type = "button";
-        b.addEventListener("click", () => { st_w.tab = id; fillWin(key); });
+        b.addEventListener("click", () => {
+          st_w.tab = id; fillWin(key);
+          const [nx, ny] = clampPos(w, st_w.x, st_w.y);
+          st_w.x = nx; st_w.y = ny; w.style.left = nx + "px"; w.style.top = ny + "px";
+        });
         tabs.appendChild(b);
       });
       w.appendChild(tabs);
